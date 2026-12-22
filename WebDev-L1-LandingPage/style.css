@@ -1,0 +1,252 @@
+/* =========================================================
+   Pagi Roastery — landing page (HTML5 + CSS3, no JavaScript)
+   ========================================================= */
+
+/* ---------- Fonts (self-hosted, from Google Fonts via Fontsource) ---------- */
+@font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* palette: taken from the coffee plant itself */
+  --forest: #1e3a2b;   /* coffee leaf, dark surfaces and headings */
+  --cherry: #a8322d;   /* ripe coffee cherry, calls to action */
+  --cherry-dark: #8a2622;
+  --mustard: #d9a441;  /* dried parchment, chart bars */
+  --sage: #e4eadf;     /* page background */
+  --paper: #f7f8f4;    /* cards */
+  --ink: #17231c;      /* body text */
+  --muted: #4f5d54;    /* secondary text */
+  --line: #c9d3c3;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+
+  /* type scale */
+  --fs-small: 0.875rem;
+  --fs-body: 1.0625rem;
+  --fs-h3: 1.375rem;
+  --fs-h2: clamp(1.9rem, 1.4rem + 2vw, 2.75rem);
+  --fs-h1: clamp(2.5rem, 1.6rem + 4.2vw, 4.6rem);
+
+  --container: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --nav-h: 4.25rem;
+  --radius: 14px;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--sage);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; color: var(--forest); font-weight: 600; }
+
+:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; border-radius: 4px; }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -3rem; z-index: 100;
+  background: var(--forest); color: var(--paper); padding: 0.5rem 1rem; border-radius: 8px;
+}
+.skip-link:focus { top: 1rem; }
+
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ---------- Sticky navigation ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(228, 234, 223, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter);
+  min-height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.3rem;
+  color: var(--forest); text-decoration: none;
+}
+/* a coffee bean drawn in CSS: an oval with a crease */
+.brand-mark {
+  width: 1.05rem; height: 1.4rem; border-radius: 50%;
+  background: var(--cherry); position: relative; transform: rotate(18deg); flex-shrink: 0;
+}
+.brand-mark::after {
+  content: ""; position: absolute; left: 50%; top: 12%; bottom: 12%; width: 2px; margin-left: -1px;
+  background: var(--sage); border-radius: 2px;
+}
+.nav-links { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.nav-links a {
+  display: block; padding: 0.5rem 0.8rem; border-radius: 999px;
+  text-decoration: none; font-weight: 500; color: var(--forest);
+}
+.nav-links a:hover { background: var(--paper); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block; padding: 0.85rem 1.5rem; border-radius: 999px;
+  font-weight: 600; text-decoration: none; text-align: center; line-height: 1.2;
+  border: 2px solid transparent; transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btn-primary { background: var(--cherry); color: #fff; }
+.btn-primary:hover { background: var(--cherry-dark); }
+.btn-ghost { color: var(--forest); border-color: var(--forest); }
+.btn-ghost:hover { background: var(--forest); color: var(--paper); }
+.btn-outline { color: var(--cherry); border-color: var(--cherry); }
+.btn-outline:hover { background: var(--cherry); color: #fff; }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: clamp(3rem, 8vw, 6.5rem) clamp(3rem, 7vw, 5.5rem); }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.hero h1 { font-size: var(--fs-h1); letter-spacing: -0.02em; max-width: 14ch; }
+.hero-sub { margin-top: 1.4rem; font-size: 1.2rem; color: var(--muted); max-width: 36rem; }
+.hero-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero-note { margin-top: 1rem; font-size: var(--fs-small); color: var(--muted); }
+
+/* the altitude chart is the one memorable element of the page */
+.altitude {
+  background: var(--forest); color: var(--paper);
+  border-radius: 22px; padding: 1.75rem 1.75rem 1.5rem;
+}
+.altitude figcaption { font-size: var(--fs-small); color: #c8d4c9; max-width: 26rem; }
+.altitude-chart {
+  margin-top: 1.25rem; height: 17rem;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; align-items: end;
+  border-bottom: 2px solid #3d5c4a; padding-bottom: 0;
+}
+.peak { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; height: 100%; }
+.peak-value { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; text-align: center; margin-bottom: 0.4rem; color: var(--mustard); }
+.peak-bar {
+  display: block;
+  height: calc(var(--h) / 1600 * 80%);
+  background: linear-gradient(to top, #2f5640, #4b7a5c);
+  /* each bar is a mountain silhouette, not a rectangle */
+  clip-path: polygon(0 100%, 12% 38%, 30% 22%, 50% 0, 66% 18%, 84% 30%, 100% 100%);
+}
+.peak-name { position: relative; top: 0.75rem; height: 0; text-align: center; font-weight: 600; font-size: var(--fs-small); }
+.altitude-foot { margin-top: 2.6rem; font-family: var(--font-display); font-style: italic; color: #dfe7df; }
+
+/* ---------- Shared section styles ---------- */
+.section { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.section-head { max-width: 40rem; margin-bottom: 2.5rem; }
+.section-head h2 { font-size: var(--fs-h2); letter-spacing: -0.015em; }
+.section-head p { margin-top: 0.9rem; color: var(--muted); }
+
+/* ---------- Origins ---------- */
+.origins { background: var(--paper); }
+.origin-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+.origin {
+  padding: 1.5rem; border-radius: var(--radius);
+  border: 1px solid var(--line); border-top: 6px solid var(--mustard);
+  background: #fff;
+  display: flex; flex-direction: column; gap: 0.6rem;
+}
+.origin h3 { font-size: var(--fs-h3); }
+.origin-place { font-size: var(--fs-small); font-weight: 600; color: var(--cherry); }
+.origin p:not(.origin-place) { color: var(--muted); }
+.origin-facts { margin-top: auto; padding-top: 0.9rem; border-top: 1px dashed var(--line); display: grid; gap: 0.3rem; font-size: var(--fs-small); }
+.origin-facts div { display: flex; justify-content: space-between; gap: 1rem; }
+.origin-facts dt { color: var(--muted); }
+.origin-facts dd { font-weight: 600; color: var(--forest); }
+
+/* ---------- How it works (an ordered sequence) ---------- */
+.how-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.steps { counter-reset: step; display: grid; gap: 1rem; }
+.step {
+  counter-increment: step;
+  position: relative; padding: 1.4rem 1.5rem 1.4rem 4.75rem;
+  background: var(--paper); border-radius: var(--radius); border: 1px solid var(--line);
+}
+.step::before {
+  content: counter(step);
+  position: absolute; left: 1.4rem; top: 1.3rem;
+  width: 2.3rem; height: 2.3rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--forest); color: var(--paper);
+  font-family: var(--font-display); font-weight: 700;
+}
+.step h3 { font-size: var(--fs-h3); }
+.step p { margin-top: 0.35rem; color: var(--muted); }
+
+/* ---------- Plans ---------- */
+.plans { background: var(--paper); }
+.plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: stretch; }
+.plan {
+  display: flex; flex-direction: column; gap: 1rem;
+  padding: 1.75rem; border-radius: 18px; background: #fff; border: 1px solid var(--line);
+}
+.plan h3 { font-size: 1.6rem; }
+.plan-price { color: var(--muted); }
+.plan-price span { display: block; font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--ink); line-height: 1.2; }
+.plan-list { display: grid; gap: 0.5rem; margin-bottom: 0.5rem; }
+.plan-list li { padding-left: 1.6rem; position: relative; }
+.plan-list li::before {
+  content: ""; position: absolute; left: 0.2rem; top: 0.55em;
+  width: 0.55rem; height: 0.75rem; border-radius: 50%; background: var(--cherry); transform: rotate(18deg);
+}
+.plan .btn { margin-top: auto; }
+.plan-featured { background: var(--forest); border-color: var(--forest); color: var(--paper); }
+.plan-featured h3, .plan-featured .plan-price span { color: var(--paper); }
+.plan-featured .plan-price { color: #c8d4c9; }
+.plan-featured .plan-list li::before { background: var(--mustard); }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--forest); color: #dfe7df; padding-top: 3.5rem; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
+.brand-light { color: var(--paper); }
+.brand-light .brand-mark::after { background: var(--forest); }
+.footer-brand p:not(.brand) { margin-top: 0.75rem; max-width: 22rem; }
+.site-footer h2 { font-family: var(--font-body); font-size: 1rem; font-weight: 700; color: var(--paper); margin-bottom: 0.9rem; }
+.footer-contact ul, .social-list { display: grid; gap: 0.55rem; }
+.site-footer a { color: #dfe7df; text-decoration-color: rgba(223, 231, 223, 0.4); text-underline-offset: 3px; }
+.site-footer a:hover { color: #fff; }
+.social-list a { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+.social-list img { width: 22px; height: 22px; }
+.footer-bottom { margin-top: 3rem; padding-block: 1.5rem; border-top: 1px solid #3d5c4a; font-size: var(--fs-small); color: #b7c6ba; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .origin-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+  .hero-grid, .how-grid { grid-template-columns: 1fr; }
+  .hero h1 { max-width: 18ch; }
+  .plan-grid { grid-template-columns: 1fr; max-width: 30rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  :root { --nav-h: 6.5rem; }
+  .nav { justify-content: center; padding-block: 0.6rem; row-gap: 0.25rem; }
+  .nav-links { justify-content: center; }
+  .nav-links a { padding: 0.4rem 0.6rem; font-size: 0.95rem; }
+  .origin-grid { grid-template-columns: 1fr; }
+  .altitude { padding: 1.4rem 1.1rem 1.25rem; }
+  .altitude-chart { height: 13rem; gap: 0.5rem; }
+  .peak-value { font-size: 0.85rem; }
+  .peak-name { font-size: 0.8rem; }
+  .hero-actions .btn { width: 100%; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .step { padding-left: 4.25rem; }
+  .step::before { left: 1.1rem; }
+}

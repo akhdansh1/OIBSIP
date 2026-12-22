@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Converter | Celsius, Fahrenheit and Kelvin</title>
+  <meta name="description" content="Convert a temperature between Celsius, Fahrenheit and Kelvin, with input validation and an absolute zero check.">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="converter" aria-labelledby="title">
+      <header class="converter-head">
+        <h1 id="title">Temperature Converter</h1>
+        <p>Type a temperature, pick its unit, and see it in Celsius, Fahrenheit and Kelvin.</p>
+      </header>
+
+      <form id="converter-form" class="converter-form" novalidate>
+        <div class="field">
+          <label for="temp-input">Temperature</label>
+          <input
+            id="temp-input"
+            name="temperature"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            placeholder="e.g. 36.6"
+            aria-describedby="input-message"
+          >
+          <p id="input-message" class="message" role="alert" aria-live="assertive"></p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Input unit</legend>
+          <div class="unit-options">
+            <input type="radio" id="unit-c" name="unit" value="C" checked>
+            <label for="unit-c">Celsius <span>°C</span></label>
+
+            <input type="radio" id="unit-f" name="unit" value="F">
+            <label for="unit-f">Fahrenheit <span>°F</span></label>
+
+            <input type="radio" id="unit-k" name="unit" value="K">
+            <label for="unit-k">Kelvin <span>K</span></label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="convert-btn">Convert</button>
+      </form>
+
+      <section class="results" id="results" aria-labelledby="results-title" aria-live="polite">
+        <h2 id="results-title" class="visually-hidden">Converted values</h2>
+
+        <p class="results-empty" id="results-empty">Your converted values will show here.</p>
+
+        <ul class="result-list" id="result-list" hidden>
+          <li class="result" data-unit="C">
+            <span class="result-label">Celsius</span>
+            <span class="result-value"><output id="out-c"></output><span class="result-unit">°C</span></span>
+          </li>
+          <li class="result" data-unit="F">
+            <span class="result-label">Fahrenheit</span>
+            <span class="result-value"><output id="out-f"></output><span class="result-unit">°F</span></span>
+          </li>
+          <li class="result" data-unit="K">
+            <span class="result-label">Kelvin</span>
+            <span class="result-value"><output id="out-k"></output><span class="result-unit">K</span></span>
+          </li>
+        </ul>
+
+        <p class="results-stale" id="results-stale" hidden>You changed the input. Press Convert to update.</p>
+
+        <!-- a scale from −50 °C to 150 °C that places the result among familiar temperatures -->
+        <div class="scale" id="scale" hidden>
+          <div class="scale-track">
+            <span class="scale-marker" id="scale-marker"></span>
+          </div>
+          <ul class="scale-marks" aria-hidden="true">
+            <li style="--pos: 5%;"><span>−40°</span><em class="mark-desc">°C equals °F</em></li>
+            <li style="--pos: 25%;"><span>0°C</span>Water freezes</li>
+            <li style="--pos: 43.5%;"><span>37°C</span>Body</li>
+            <li style="--pos: 75%;"><span>100°C</span>Water boils</li>
+          </ul>
+          <p class="scale-caption" id="scale-caption"></p>
+        </div>
+      </section>
+    </section>
+
+    <footer class="page-footer">
+      <p>Built by Akhdan Shalahudin for the Oasis Infobyte Web Development &amp; Designing internship.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
