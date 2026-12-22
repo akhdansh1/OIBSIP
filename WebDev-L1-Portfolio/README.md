@@ -2,6 +2,7 @@
 
 **Track:** Web Development & Designing · **Level 1, Task 2**
 **Tech stack:** HTML5, CSS3, JavaScript (for the mobile menu and active-link highlight)
+**Live demo:** https://akhdansh1.github.io/OIBSIP/WebDev-L1-Portfolio/
 
 My personal portfolio website: who I am, what I work with, what I've built and how to reach me.
 
